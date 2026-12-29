@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakeview Homes | Portfolio demo</title>
+<meta name="description" content="Sample real estate landing page with floor plans, a monthly payment calculator and a visit booking form.">
+<link rel="icon" href="../assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f2529);--ink:light-dark(#17302f,#eef5f2);--soft:light-dark(#4a6160,#b3c8c5);--deep:#12444b;--clay:#c4492a;--tint:light-dark(#fbe6d8,#1a383d);--line:light-dark(#c9d5d2,#39565a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px)}h3{font-size:23px}p{margin:0;max-width:64ch}
+.band{padding:clamp(48px,7vw,92px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:6px;background:var(--clay);color:#fff;font:600 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a83b1f}
+:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.note{background:#0b2d32;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.hero{position:relative;background:#f6a877;color:#12302f;overflow:hidden}
+.hero nav{position:relative;z-index:2;display:flex;align-items:center;gap:26px;padding:18px max(5vw,16px);max-width:1310px;margin:auto}
+.hero nav b{font:400 23px "Young Serif",serif;margin-right:auto}
+.hero nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 0}.hero nav a:hover{text-decoration:underline}
+.say{position:relative;z-index:2;padding:clamp(20px,3vw,44px) max(5vw,16px) 0;max-width:1310px;margin:auto}
+.say h1{font-size:clamp(36px,5.6vw,52px);max-width:15ch}
+.say p{margin:16px 0 22px;font-size:19px;max-width:44ch}
+.scene{display:block;width:100%;height:clamp(300px,38vw,500px);margin-top:-40px}
+@media(max-width:640px){.hero nav a{display:none}.scene{margin-top:0}}
+</style>
+<div class="note">Portfolio demo. Lakeview Homes is a made-up project; prices and sizes are samples.</div>
+<header class="hero">
+<nav><b>Lakeview Homes</b><a href="#plans">Plans</a><a href="#cost">Monthly cost</a><a href="#place">The place</a><a href="#visit">Book a visit</a></nav>
+<div class="say"><h1>Come home to the quiet side of the lake</h1><p>2, 3 and 4 bedroom apartments with a balcony facing the water in every home.</p><a class="btn" href="#visit">Book a site visit</a></div>
+<svg class="scene" viewBox="0 0 1400 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of three apartment buildings beside a lake at sunset">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a877"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58f63"/><stop offset="1" stop-color="#12444b"/></linearGradient></defs>
+<rect width="1400" height="350" fill="url(#s)"/><circle cx="1010" cy="190" r="82" fill="#fff0cf"/>
+<path d="M0 290C180 200 320 250 480 230S800 160 960 235s300-20 440 25v90H0Z" fill="#e2895f"/><path d="M0 320c160-60 330-20 520-40s420-40 880 10v60H0Z" fill="#a95a48"/>
+<g id="b"></g>
+<path d="M0 345H1400V500H0Z" fill="url(#w)"/>
+<path d="M930 368h160M950 386h120M970 406h80M990 428h44" stroke="#fff0cf" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+<g fill="#12444b"><path d="M0 352c90-34 210-30 330-6H0Z"/><path d="M1130 346c80-26 180-26 270 2v10h-270Z"/></g>
+<g fill="#1d5a50"><circle cx="70" cy="300" r="46"/><circle cx="130" cy="316" r="36"/><circle cx="790" cy="318" r="30"/><circle cx="1240" cy="306" r="42"/><circle cx="1310" cy="318" r="34"/></g><path d="M70 300v52M130 316v36M790 318v30M1240 306v44M1310 318v32" stroke="#0b2d32" stroke-width="7"/>
+<path d="M0 470c200-40 380-20 560 6s520 26 840-14v38H0Z" fill="#0b2d32"/>
+</svg>
+</header>
+
+<main>
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:36px}
+.plan svg{width:100%;display:block;background:var(--tint)}.plan h3{margin:18px 0 4px}.plan strong{font-size:21px;color:light-dark(#a83b1f,#ffb08f)}.plan p{color:var(--soft);margin:6px 0 14px}
+.plan button{min-height:46px;padding:0 18px;border:2px solid currentColor;border-radius:6px;background:none;color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}.plan button:hover{background:var(--tint)}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+</style>
+<section class="band" id="plans"><div class="in"><h2>Pick the plan that fits your family</h2><div class="plans" id="pl"></div></div></section>
+
+<style>
+.cost{background:var(--deep);color:#fff}.cost .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.cost label{display:flex;justify-content:space-between;font-weight:600;margin-top:22px}.cost input{width:100%;height:44px;accent-color:#f6a877}
+.big{font:400 clamp(44px,7vw,76px)/1 "Young Serif",serif;color:#ffd9a8;margin:10px 0 18px}.cost p{color:#d5e6e4}
+@media(max-width:760px){.cost .in{grid-template-columns:1fr}}
+</style>
+<section class="band cost" id="cost"><div class="in"><div><h2>See your monthly payment before you visit</h2>
+<label for="price">Home price <output id="o1"></output></label><input id="price" type="range" min="50" max="250" value="95">
+<label for="down">Down payment <output id="o2"></output></label><input id="down" type="range" min="10" max="60" step="5" value="20">
+<label for="years">Loan period <output id="o3"></output></label><input id="years" type="range" min="5" max="30" value="20"></div>
+<div aria-live="polite"><p>Estimated monthly payment</p><div class="big" id="emi"></div><p id="loan"></p><p style="margin-top:12px;font-size:15px">Uses a sample interest rate of 8.5% a year. Your bank's rate will differ.</p></div></div></section>
+
+<style>
+.place{background:var(--tint)}.walk{list-style:none;margin:34px 0 0;padding:0}.walk li{display:grid;grid-template-columns:190px 1fr 80px;gap:18px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.walk i{height:16px;background:var(--clay);border-radius:3px}.walk b{text-align:right}
+@media(max-width:600px){.walk li{grid-template-columns:1fr 70px}.walk i{grid-column:1/-1;grid-row:2;justify-self:start}}
+</style>
+<section class="band place" id="place"><div class="in"><h2>Most of your day is a short walk away</h2><ul class="walk" id="wk"></ul></div></section>
+
+<style>
+.visit .in{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,80px)}.visit .lead{margin-top:16px;color:var(--soft)}.steps{padding-left:22px;margin:22px 0 0}.steps li{padding:5px 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form label{font-weight:600;display:grid;gap:6px;align-content:start}.w{grid-column:1/-1}
+form input,form select{width:100%;height:50px;padding:0 14px;border:1.5px solid light-dark(#7f9694,#6f8d90);border-radius:6px;background:var(--bg);color:var(--ink);font:16px Figtree,sans-serif}
+[aria-invalid=true]{border-color:#d2321a!important}.err{color:light-dark(#b32410,#ff9c85);font-size:15px;font-weight:500}.err:empty{display:none}
+#ok{padding:28px;background:var(--tint);border-radius:6px}#ok p{margin:10px 0 18px}
+footer{background:#0b2d32;color:#d5e6e4;padding:34px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}footer b{font:400 20px "Young Serif",serif;color:#fff}
+@media(max-width:760px){.visit .in{grid-template-columns:1fr}}@media(max-width:460px){form{grid-template-columns:1fr}}
+</style>
+<section class="band visit" id="visit"><div class="in"><div><h2>Book a visit</h2><p class="lead">Choose a day and see the homes, the balcony view and the walk to the lake for yourself.</p><ol class="steps"><li>Send your details</li><li>Get a call to confirm the time</li><li>Tour the home you picked</li></ol></div>
+<div><form id="f" novalidate>
+<label class="w" for="name">Your name<input id="name" autocomplete="name"><span class="err" id="name-e"></span></label>
+<label for="phone">Phone<input id="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" id="phone-e"></span></label>
+<label for="email">Email<input id="email" type="email" autocomplete="email"><span class="err" id="email-e"></span></label>
+<label for="plan">Home<select id="plan"></select></label>
+<label for="day">Visit date<input id="day" type="date"><span class="err" id="day-e"></span></label>
+<button class="btn w">Request my visit</button></form>
+<div id="ok" hidden tabindex="-1"><h3>Your details are ready</h3><p id="okt"></p><button class="btn" id="again">Fill in again</button></div></div></div></section>
+</main>
+<footer><div class="in"><b>Lakeview Homes</b><span><a href="../" style="color:inherit">Demo by Thirukkumaran Chandrasekar</a></span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const plans=[['2 bedroom','₹72 lakh','1,050 sq ft. A first home with an open kitchen.',72,2],['3 bedroom','₹95 lakh','1,480 sq ft. Space for children and a home office.',95,3],['4 bedroom','₹1.6 crore','2,250 sq ft. A corner home with a wide balcony.',160,4]];
+let b='';
+[[330,150,150],[500,90,170],[690,175,130]].forEach(([x,y,w])=>{
+ b+=`<path d="M${x} ${y}h${w}V350H${x}Z" fill="#fbe6d8"/><path d="M${x+w*.68} ${y}h${w*.32}V350h-${w*.32}Z" fill="#dba78c"/><path d="M${x-6} ${y-10}h${w+12}v12h-${w+12}Z" fill="#c4492a"/>`;
+ for(let r=y+20,k=0;r<325;r+=34)for(let c=0;c<4;c++,k++)b+=`<rect x="${x+12+c*(w-20)/4}" y="${r}" width="${w/4-13}" height="18" fill="${(k*7+x)%5<2?'#ffd06b':'#12444b'}"/><rect x="${x+9+c*(w-20)/4}" y="${r+18}" width="${w/4-7}" height="4" fill="#c4492a"/>`;
+});
+$('b').innerHTML=b;
+const room=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-width="4"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="15" fill="currentColor">${t}</text>`;
+const draw=n=>{let s=room(20,20,165,110,'Living')+room(185,20,95,110,'Kitchen'),w=260/n;for(let i=0;i<n;i++)s+=room(20+i*w,130,w,90,n>3?'Bed':'Bed '+(i+1));return`<svg viewBox="0 0 300 260" role="img" aria-label="Sketch floor plan with ${n} bedrooms">${s}<rect x="20" y="220" width="165" height="24" fill="#c4492a"/><text x="102" y="237" text-anchor="middle" font-size="14" fill="#fff">Balcony</text></svg>`};
+$('pl').innerHTML=plans.map((p,i)=>`<article class="plan">${draw(p[4])}<h3>${p[0]}</h3><strong>${p[1]}</strong><p>${p[2]}</p><button data-i="${i}">Choose this home</button></article>`).join('');
+$('plan').innerHTML=plans.map(p=>`<option>${p[0]}</option>`).join('');
+$('wk').innerHTML=[['Lake path',2],['Grocery shop',5],['Bus stop',6],['Primary school',9],['Clinic',12]].map(([n,m])=>`<li><span>${n}</span><i style="width:${m/12*100}%"></i><b>${m} min</b></li>`).join('');
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const lakh=n=>n>=100?`₹${(n/100).toFixed(2)} crore`:`₹${Math.round(n*10)/10} lakh`;
+const calc=()=>{const p=+$('price').value,d=+$('down').value,y=+$('years').value,L=p*(1-d/100),r=.085/12,q=Math.pow(1+r,y*12);
+ $('o1').textContent=lakh(p);$('o2').textContent=d+'%';$('o3').textContent=y+' years';$('emi').textContent=inr(L*1e5*r*q/(q-1));$('loan').textContent=`On a loan of ${lakh(L)}, after paying ${lakh(p-L)} yourself.`};
+['price','down','years'].forEach(i=>$(i).addEventListener('input',calc));calc();
+$('pl').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const p=plans[t.dataset.i];$('plan').value=p[0];$('price').value=p[3];calc();$('visit').scrollIntoView()});
+const now=new Date(),iso=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;$('day').min=iso;
+const rules={name:v=>v.trim().length>1?'':'Enter your name.',phone:v=>v.replace(/\D/g,'').length>=10?'':'Enter a phone number with at least 10 digits.',email:v=>/^\S+@\S+\.\S+$/.test(v)?'':'Enter an email like name@example.com.',day:v=>v&&v>=iso?'':'Choose today or a later date.'};
+const check=i=>{const m=rules[i]($(i).value);$(i+'-e').textContent=m;$(i).setAttribute('aria-invalid',!!m);$(i).setAttribute('aria-describedby',i+'-e');return!m};
+Object.keys(rules).forEach(i=>$(i).addEventListener('change',()=>check(i)));
+$('f').addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(rules).filter(i=>!check(i));if(bad.length)return $(bad[0]).focus();
+ // For a real client: send the values to your API or Google Sheet here.
+ $('okt').textContent=`Thanks, ${$('name').value.trim()}. A live site would now send your ${$('plan').value} visit request to the sales team. This is a demo, so nothing was sent.`;$('f').reset();$('f').hidden=true;$('ok').hidden=false;$('ok').focus()});
+$('again').addEventListener('click',()=>{$('ok').hidden=true;$('f').hidden=false;$('name').focus()});
+}
+</script>
+</body>
+</html>
