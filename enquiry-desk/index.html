@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquiry form to Google Sheets | Portfolio demo</title>
+<meta name="description" content="Sample enquiry form that saves each message to a Google Sheet and sends the customer an automatic email reply.">
+<link rel="icon" href="../assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff4e6;color:#2b1d14;font:17px/1.5 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,50px)}h2{font-size:23px}p{margin:0}
+.note{background:#7a2e1d;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+main{max-width:1160px;margin:auto;padding:clamp(28px,5vw,60px) 18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px)}
+.lead{margin:14px 0 26px;max-width:46ch}form{display:grid;gap:16px}label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid #a58a78;border-radius:8px;background:#fff;color:inherit;font:16px Figtree,sans-serif}
+button{min-height:52px;border:0;border-radius:8px;background:#c2411c;color:#fff;font:600 17px Figtree,sans-serif;cursor:pointer}button:hover{background:#9f3213}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #1f7a4d;outline-offset:2px}[aria-invalid=true]{border-color:#c21c1c}.err{color:#a81616;font-size:15px;font-weight:400}.err:empty{display:none}#say{font-weight:600}#say:empty{display:none}
+section{background:#fff;border-radius:12px;overflow:hidden}section+section{margin-top:26px}section h2{padding:16px 20px;color:#fff}.sheet h2{background:#1f7a4d}.mail h2{background:#2b1d14}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d9d4cf;padding:8px 8px;text-align:left;white-space:nowrap}th{background:#eaf4ee}td:last-child{white-space:normal;min-width:120px}.new td{background:#fff0c2}
+.mail div{padding:20px;white-space:pre-line}.mail small{display:block;font-size:15px;padding:14px 20px 0;color:#5e4c40}
+footer{background:#7a2e1d;color:#fff;padding:26px 18px;text-align:center}footer a{color:#fff}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="note">Portfolio demo. Marigold Cakes is a made-up shop. Nothing you type here is stored or sent.</div>
+<main><div><h1>Order a cake from Marigold</h1><p class="lead">Tell us what you need. You will get a reply by email straight away, and we will confirm the price the same day.</p>
+<form id="f" novalidate>
+<label for="name">Name<input id="name" name="name" autocomplete="name"><span class="err" id="name-e"></span></label>
+<label for="email">Email<input id="email" name="email" type="email" autocomplete="email"><span class="err" id="email-e"></span></label>
+<label for="need">What do you need?<select id="need" name="need"><option>Birthday cake</option><option>Wedding cake</option><option>Office order</option></select></label>
+<label for="message">Details<textarea id="message" name="message" rows="4"></textarea><span class="err" id="message-e"></span></label>
+<button id="go">Send enquiry</button><p id="say" role="status"></p></form></div>
+<div><section class="sheet"><h2>What the shop owner sees</h2><div class="scroll"><table><thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Need</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="mail"><h2>What the customer receives</h2><small id="to"></small><div id="body"></div></section></div></main>
+<footer><a href="../">Demo by Thirukkumaran Chandrasekar</a></footer>
+<script>
+// Leave empty for demo mode. For a client, paste the Apps Script web app URL (see google-apps-script.js).
+const ENDPOINT = '';
+const $ = id => document.getElementById(id);
+const rows = [['Mon 10:12','Ravi','ravi@example.com','Birthday cake','Chocolate, 1 kg, for Saturday'],['Mon 11:40','Meera','meera@example.com','Office order','30 cupcakes for a team lunch']];
+function addRow(r, fresh) { const tr = document.createElement('tr'); if (fresh) tr.className = 'new'; r.forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.append(td); }); fresh ? $('rows').prepend(tr) : $('rows').append(tr); }
+function showMail(email) { $('to').textContent = `To: ${email}  |  Subject: We received your enquiry`; $('body').textContent = `Hello,\n\nThank you for your enquiry. We have your details and will reply today.\n\nMarigold Cakes`; }
+rows.forEach(r => addRow(r)); showMail("meera@example.com");
+const rules = { name: v => v.trim().length > 1 ? '' : 'Enter your name.', email: v => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Enter an email like name@example.com.', message: v => v.trim().length > 4 ? '' : 'Tell us a little about what you need.' };
+function check(id) { const m = rules[id]($(id).value); $(id + '-e').textContent = m; $(id).setAttribute('aria-invalid', !!m); $(id).setAttribute('aria-describedby', id + '-e'); return !m; }
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const bad = Object.keys(rules).filter(id => !check(id)); if (bad.length) return $(bad[0]).focus();
+  const d = Object.fromEntries(new FormData($('f')));
+  $('go').disabled = true; $('say').textContent = 'Sending...';
+  try {
+    if (ENDPOINT) { const r = await (await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(d) })).json(); if (!r.ok) throw new Error(r.error); }
+    addRow([new Date().toLocaleString('en-IN', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }), d.name, d.email, d.need, d.message], true);
+    showMail(d.email); $('f').reset();
+    $('say').textContent = ENDPOINT ? 'Sent. Check your email for our reply.' : 'Done. This preview shows the new row and the reply; no email was sent.';
+  } catch (err) { $('say').textContent = 'That did not send. Please try again.'; }
+  $('go').disabled = false;
+});
+</script></body></html>
